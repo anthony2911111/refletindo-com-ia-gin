@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quiz sobre Inteligência Artificial</title>
+<style>
+:root {
+    --cor-fundo: #01080E;
+    --cor-principal: #0B0D20;
+    --cor-secundaria: #212333;
+    --cor-destaque: #2BDEFD;
+    --cor-texto: #D7F9FF;
+    --cor-sucesso: #2ecc71;
+    --cor-erro: #e74c3c;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.caixa-principal {
+    background-color: var(--cor-principal);
+    width: 90%;
+    max-width: 800px;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(43, 222, 253, 0.4);
+}
+
+h1 {
+    color: var(--cor-destaque);
+    margin-bottom: 15px;
+}
+
+button {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: var(--cor-destaque);
+    color: var(--cor-principal);
+}
+
+.resposta {
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: var(--cor-secundaria);
+    transition: 0.3s;
+}
+
+.resposta:hover {
+    background-color: var(--cor-destaque);
+    color: var(--cor-principal);
+}
+
+footer {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #aaa;
+}
+</style>
+</head>
+<body>
+
+<div class="caixa-principal">
+    <h1>Quiz sobre Inteligência Artificial 🤖</h1>
+    <p>Teste seus conhecimentos sobre IA e aprenda algo novo!</p>
+
+    <div id="quiz-container">
+        <!-- Pergunta e respostas serão geradas pelo JavaScript -->
+    </div>
+</div>
+
+<footer>Desenvolvido com 💙 para amantes de IA</footer>
+
+<script>
+const perguntas = [
+    {
+        pergunta: "O que significa IA?",
+        respostas: ["Inteligência Artificial", "Internet Automática", "Interface Analógica"],
+        correta: 0
+    },
+    {
+        pergunta: "Quem é considerado o 'pai da IA'?",
+        respostas: ["Alan Turing", "Elon Musk", "Bill Gates"],
+        correta: 0
+    },
+    {
+        pergunta: "Qual linguagem é mais usada para IA?",
+        respostas: ["Python", "Java", "PHP"],
+        correta: 0
+    },
+    {
+        pergunta: "O que é Machine Learning?",
+        respostas: ["Aprendizado de Máquina", "Montagem de Computadores", "Programação de Sites"],
+        correta: 0
+    }
+];
+
+let indicePergunta = 0;
+
+function carregarPergunta() {
+    const container = document.getElementById("quiz-container");
+    container.innerHTML = `
+        <h2>${perguntas[indicePergunta].pergunta}</h2>
+        ${perguntas[indicePergunta].respostas.map((resposta, i) => `
+            <div class="resposta" onclick="verificarResposta(${i})">${resposta}</div>
+        `).join('')}
+    `;
+}
+
+function verificarResposta(indice) {
+    if (indice === perguntas[indicePergunta].correta) {
+        alert("✅ Resposta correta!");
+    } else {
+        alert("❌ Resposta errada!");
+    }
+    indicePergunta++;
+    if (indicePergunta < perguntas.length) {
+        carregarPergunta();
+    } else {
+        document.getElementById("quiz-container").innerHTML = "<h2>Fim do Quiz! 🎉</h2>";
+    }
+}
+
+carregarPergunta();
+</script>
+
+</body>
+</html>
+

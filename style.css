@@ -1,0 +1,114 @@
+:root {
+    --cor-fundo: #01080E;
+    --cor-principal: #0B0D20;
+    --cor-secundaria: #212333; 
+    --cor-destaque: #2BDEFD;
+    --cor-texto: #D7F9FF;
+    --cor-texto-secundario: #A7C6CC;
+
+    --fonte-principal: 'Montserrat', sans-serif;
+    --transicao: 0.3s ease-in-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(160deg, var(--cor-fundo), #050D18);
+    color: var(--cor-texto);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: var(--fonte-principal);
+    line-height: 1.5;
+    padding: 15px;
+}
+
+/* Caixa principal com efeito de vidro */
+.caixa-principal {
+    background: rgba(11, 13, 32, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0px 8px 25px rgba(43, 222, 253, 0.15);
+    animation: aparecer var(--transicao) forwards;
+    transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.caixa-principal:hover {
+    transform: scale(1.01);
+    box-shadow: 0px 10px 30px rgba(43, 222, 253, 0.25);
+}
+
+h1 {
+    color: var(--cor-destaque);
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+    text-shadow: 0px 0px 8px rgba(43, 222, 253, 0.5);
+}
+
+p {
+    color: var(--cor-texto-secundario);
+    margin-bottom: 20px;
+}
+
+/* Botões com efeito neon */
+button {
+    background: var(--cor-secundaria);
+    color: var(--cor-texto);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: var(--transicao);
+    box-shadow: 0px 0px 8px rgba(43, 222, 253, 0.3);
+}
+
+button:hover {
+    background-color: var(--cor-destaque);
+    color: var(--cor-principal);
+    transform: scale(1.05);
+    box-shadow: 0px 0px 15px rgba(43, 222, 253, 0.8);
+}
+
+/* Resultado */
+.caixa-resultado {
+    margin-top: 20px;
+}
+
+/* Animação suave de entrada */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .caixa-principal {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    button {
+        width: 100%;
+    }
+}
